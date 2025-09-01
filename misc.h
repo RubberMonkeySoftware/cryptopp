@@ -2539,7 +2539,11 @@ inline InputIt FindIfNot(InputIt first, InputIt last, const T &value) {
         return value!=o;
     });
 #else
-    return std::find_if(first, last, std::bind2nd(std::not_equal_to<T>(), value));
+    for (; first != last; ++first) {
+          if (value != *first)
+              return first;
+      }
+    return last;
 #endif
 }
 
